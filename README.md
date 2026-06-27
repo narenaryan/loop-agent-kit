@@ -25,7 +25,7 @@ The pattern behind these files is:
 Preview the rendered prompt without calling an agent:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh --dry-run \
+loop-agent-kit/run-agent.sh --dry-run \
   --template loop \
   --workspace /path/to/repo \
   "Find one high-value issue, fix it if safe, verify it, and update loop state."
@@ -34,7 +34,7 @@ Preview the rendered prompt without calling an agent:
 Run with the first available supported CLI, preferring Codex:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh \
+loop-agent-kit/run-agent.sh \
   --template loop \
   --workspace /path/to/repo \
   "Triage recent failures and implement the safest small fix."
@@ -43,15 +43,15 @@ Run with the first available supported CLI, preferring Codex:
 Force a specific engine:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh --engine codex --template triage "Find the next best task."
-/private/tmp/loop-agent-kit/run-agent.sh --engine claude --template verifier "Review the current diff."
+loop-agent-kit/run-agent.sh --engine codex --template triage "Find the next best task."
+loop-agent-kit/run-agent.sh --engine claude --template verifier "Review the current diff."
 ```
 
 Read the prompt from stdin:
 
 ```sh
 printf '%s\n' "Inspect open TODOs and produce a ranked task list." \
-  | /private/tmp/loop-agent-kit/run-agent.sh --template triage
+  | loop-agent-kit/run-agent.sh --template triage
 ```
 
 ## Options
@@ -71,24 +71,24 @@ printf '%s\n' "Inspect open TODOs and produce a ranked task list." \
 Daily discovery:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh --template triage \
+loop-agent-kit/run-agent.sh --template triage \
   "Inspect this repository for fresh failures, stale TODOs, and small high-impact fixes."
 ```
 
 Maker/checker split:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh --template implementer \
+loop-agent-kit/run-agent.sh --template implementer \
   "Implement task LOOP-001 from the state file."
 
-/private/tmp/loop-agent-kit/run-agent.sh --template verifier \
+loop-agent-kit/run-agent.sh --template verifier \
   "Verify the current diff for task LOOP-001."
 ```
 
 Full autonomous pass:
 
 ```sh
-/private/tmp/loop-agent-kit/run-agent.sh --template loop \
+loop-agent-kit/run-agent.sh --template loop \
   "Run one complete loop pass: triage, choose one bounded task, implement if safe, verify, and update state."
 ```
 
@@ -97,7 +97,7 @@ Full autonomous pass:
 Use `--dry-run` first. After validating the prompt and permissions, schedule a recurring triage run:
 
 ```cron
-15 9 * * 1-5 /private/tmp/loop-agent-kit/run-agent.sh --template triage --workspace /path/to/repo "Run daily repo triage and update the loop state."
+15 9 * * 1-5 loop-agent-kit/run-agent.sh --template triage --workspace /path/to/repo "Run daily repo triage and update the loop state."
 ```
 
 Do not schedule unattended write-capable loops until the verifier prompt and project test commands are reliable for that repository.
